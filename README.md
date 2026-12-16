@@ -1,23 +1,19 @@
-[![SATUS](https://assets.darkroom.engineering/satus/banner.gif)](https://github.com/darkroomengineering/satus)
+# Ayva landing page scaffold
 
-# Satūs
+An early landing page experiment based on [Satūs](https://github.com/darkroomengineering/satus) by darkroom.engineering. The [home route](app/page.tsx) mounts the [layout wrapper](components/layout/wrapper/index.tsx) with a theme and Lenis scrolling. This snapshot contains the starter structure, with the page content still to be built.
 
-A modern Next.js 16 starter with React 19, Tailwind CSS v4, and optional WebGL. *Satūs* means "beginning" in Latin.
+## Local development
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/darkroomengineering/satus)
-
-> **Note**: This README is for template developers. For client handoff, see [PROD-README.md](PROD-README.md).
-
-## Quick Start
-
-```bash
+```sh
 bun install
-bun run setup:project    # Interactive setup - choose integrations
-cp .env.example .env.local
 bun dev
 ```
 
-Or skip setup and keep everything: `bun install && bun dev`
+The project uses Next.js, React and TypeScript. See [ARCHITECTURE.md](ARCHITECTURE.md) for the starter conventions.
+
+## Upstream starter reference
+
+The following notes describe Satūs and its optional integrations. Availability in the template does not imply that Ayva uses each service.
 
 ## Tech Stack
 
