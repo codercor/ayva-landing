@@ -7,18 +7,28 @@ import type { Article } from '~/integrations/sanity/sanity.types'
 import { generateSanityMetadata } from '~/utils'
 import { SanityArticle } from './_components/article'
 
+// Next.js validates at least one path when Cache Components are enabled.
+// An empty or unconfigured CMS has no published article to prerender.
+const emptyCatalogSlug = '__empty_sanity_catalog__'
+
 export async function generateStaticParams() {
   const data = await fetchAllArticles()
 
-  return (data ?? []).map((article) => ({ slug: article.slug?.current ?? '' }))
+  const paths = (data ?? []).flatMap((article) => {
+    const slug = article.slug?.current
+    return slug ? [{ slug }] : []
+  })
+
+  return paths.length ? paths : [{ slug: emptyCatalogSlug }]
 }
 
 export default async function SanityArticlePage({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
+  if (slug === emptyCatalogSlug) notFound()
   const { data } = await sanityFetch({
     query: articleQuery,
     params: { slug },
@@ -39,9 +49,10 @@ export default async function SanityArticlePage({
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
+  if (slug === emptyCatalogSlug) return
   const { data } = await sanityFetch({
     query: articleQuery,
     params: { slug },
